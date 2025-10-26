@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Moon</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #0c1445, #1a237e);
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .moon {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e6e6e6, #b8b8b8);
+            box-shadow: 
+                0 0 60px rgba(255, 255, 255, 0.4),
+                0 0 100px rgba(255, 255, 255, 0.2),
+                inset 0 0 20px rgba(0, 0, 0, 0.2);
+            animation: float 8s ease-in-out infinite, rotate 120s linear infinite;
+        }
+        
+        /* Craters */
+        .crater {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(160, 160, 160, 0.4);
+            box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .crater-1 {
+            width: 40px;
+            height: 40px;
+            top: 30px;
+            left: 40px;
+        }
+        
+        .crater-2 {
+            width: 25px;
+            height: 25px;
+            top: 70px;
+            right: 50px;
+        }
+        
+        .crater-3 {
+            width: 35px;
+            height: 35px;
+            bottom: 50px;
+            left: 60px;
+        }
+        
+        .crater-4 {
+            width: 20px;
+            height: 20px;
+            bottom: 30px;
+            right: 70px;
+        }
+        
+        .crater-5 {
+            width: 30px;
+            height: 30px;
+            top: 100px;
+            left: 20px;
+        }
+        
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite;
+        }
+        
+        .title {
+            position: absolute;
+            top: 20px;
+            color: white;
+            text-align: center;
+            width: 100%;
+            font-size: 24px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-20px) scale(1.02);
+            }
+        }
+        
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Animated Moon</h1>
+        <div class="moon">
+            <div class="crater crater-1"></div>
+            <div class="crater crater-2"></div>
+            <div class="crater crater-3"></div>
+            <div class="crater crater-4"></div>
+            <div class="crater crater-5"></div>
+        </div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <script>
+        // Create random stars
+        const starsContainer = document.getElementById('stars');
+        const starCount = 150;
+        
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            
+            // Random position
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            
+            // Random size (between 1-3px)
+            const size = Math.random() * 2 + 1;
+            
+            // Random animation delay
+            const delay = Math.random() * 4;
+            
+            star.style.left = `${x}%`;
+            star.style.top = `${y}%`;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.animationDelay = `${delay}s`;
+            
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
